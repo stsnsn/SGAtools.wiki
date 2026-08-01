@@ -2,10 +2,11 @@
 
 ## Runtime environment
 
-Create the conda environment:
+For the released package, create the conda environment:
 
 ```bash
-conda env create -f environment.yml
+conda create -n sga-toolkit -c conda-forge -c bioconda \
+  sar11-genome-atlas-tools
 conda activate sga-toolkit
 ```
 
