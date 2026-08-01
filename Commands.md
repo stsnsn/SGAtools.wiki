@@ -126,8 +126,7 @@ sga-classify fna_dir/ --proteins faa_dir/ \
 | `--config` | no | package defaults | Configuration YAML. |
 | `--marker-hmm-archive` | no | configured local/remote archive | SAR11_165 marker HMM archive. |
 | `--marker-domtblout` | no | generated | Reuse marker HMMER results. |
-| `--placement-engine` | no | `epa-ng` | `epa-ng` or `pplacer`. |
-| `--pplacer-refpkg` | no | | pplacer reference package; required for pplacer. |
+| `--placement-engine` | no | `epa-ng` | EPA-ng placement; retained for explicitness. |
 | `--work-dir` | no | `OUTPUT/work` | Alignment, placement, ANI, and logs. |
 | `--threads` | no | `1` | Threads for external tools. |
 | `--no-download` | no | off | Do not download marker HMMs or reference genomes. |
@@ -164,7 +163,7 @@ are skipped below 50% marker recovery; ANI is also skipped for `not_SAR11` and
 boundary-edge `unresolved` results.
 
 Directory mode places every marker-sufficient query in one multi-query
-EPA-ng/pplacer invocation. Queries with identical ANI reference sets share one
+EPA-ng invocation. Queries with identical ANI reference sets share one
 fastANI invocation; independent reference groups run concurrently within the
 requested thread budget. Aggregate outputs are `batch_alignment.faa`,
 `batch_classification.tsv`, and `batch_report.json`.
@@ -194,8 +193,7 @@ sga-run fna_dir/ --output-dir results/batch --threads 8
 | `--gff` | no | `OUTPUT/genes.gff` | Prodigal GFF path, or GFF output directory in batch mode. |
 | `--config` | no | package defaults | Configuration YAML. |
 | `--prodigal-mode` | no | `single` | Prodigal mode. |
-| `--placement-engine` | no | `epa-ng` | Placement backend. |
-| `--pplacer-refpkg` | no | | pplacer reference package. |
+| `--placement-engine` | no | `epa-ng` | EPA-ng placement; the only supported backend. |
 | `--threads` | no | `1` | Threads for external tools. |
 | `--no-download` | no | off | Do not download external DB assets. |
 | `--version` | no | | Print the package version. |

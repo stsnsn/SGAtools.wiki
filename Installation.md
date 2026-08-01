@@ -9,7 +9,7 @@ conda env create -f environment.yml
 conda activate sga-toolkit
 ```
 
-Runtime tools include Prodigal, HMMER, MAFFT, EPA-ng, pplacer, and fastANI.
+Runtime tools include Prodigal, HMMER, MAFFT, EPA-ng, and fastANI.
 RAxML-NG is not required by end users. It is used once by the DB builder to
 create the EPA-ng model file.
 

@@ -15,7 +15,7 @@ genome.fna (+ optional proteins.faa)
   -> marker extraction
   -> per-marker MAFFT --add --keeplength
   -> concatenation and trim mask
-  -> EPA-ng or pplacer placement
+  -> EPA-ng placement
   -> trusted family/genus/subclade assignment
   -> nearest 20 references
   -> fastANI
@@ -39,7 +39,7 @@ Directory input is processed stage-by-stage:
 ```text
 FAA files -> collision-safe combined FAA -> one HMM search
 marker queries from all samples -> one MAFFT call per marker
-per-sample concatenation/trimming -> one multi-query EPA-ng/pplacer call
+per-sample concatenation/trimming -> one multi-query EPA-ng call
 placements -> group identical neighbor sets -> grouped fastANI calls
 results -> aggregate TSV + per-sample output directories
 ```
