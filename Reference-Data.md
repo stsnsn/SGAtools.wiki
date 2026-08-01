@@ -31,8 +31,8 @@ Set `SGA_CACHE_DIR` to relocate the cache. Existing files are reused and
 verified; downloads occur only when an asset is absent. To prefetch assets:
 
 ```bash
-sga-db download --config config/defaults.yaml
-sga-db download-marker-hmm --config config/defaults.yaml
+sga-db download
+sga-db download-marker-hmm
 ```
 
 The cache is ignored by Git. If no local archive is available, SGAtoolkit uses

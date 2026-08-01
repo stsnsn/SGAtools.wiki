@@ -26,9 +26,44 @@ sga-db validate
 Do not use `pip install -e .` for a released conda installation. That command
 is only for development checkouts.
 
+## Quick start
+
+The shortest useful examples are below. Required database files are downloaded
+automatically on the first run and reused from the user cache afterwards.
+
+Map a protein FASTA to SAR11 Genome Atlas OGs:
+
+```bash
+sga-mapper proteins.faa -o results/mapper
+```
+
+Create a SAR11_165 alignment only:
+
+```bash
+sga-classify proteins.faa --onlyalign -o results/alignment
+```
+
+Run full classification from a nucleotide genome:
+
+```bash
+sga-classify genome.fna -o results/classifier
+```
+
+Run the integrated workflow from a nucleotide genome:
+
+```bash
+sga-run genome.fna -o results/run
+```
+
+For multiple genomes, pass a directory instead of a file:
+
+```bash
+sga-run fna_dir/ -o results/batch --threads 8
+```
+
 ## Database files and cache
 
-The first command that needs a missing asset downloads it from the [GAtools
+The first command that needs a missing asset downloads it from the [SGAtools
 Zenodo record](https://zenodo.org/records/21726922) and reuses it thereafter.
 The writable default cache is:
 
@@ -47,8 +82,8 @@ Set `SGA_CACHE_DIR` to use another location. The three runtime archives are:
 Existing files are verified and reused. To prefetch assets:
 
 ```bash
-sga-db download --config config/defaults.yaml
-sga-db download-marker-hmm --config config/defaults.yaml
+sga-db download
+sga-db download-marker-hmm
 ```
 
 If a large download ends with an MD5 mismatch, retry with `curl` or `wget` as
@@ -188,8 +223,8 @@ Single output includes `proteins.faa`, `genes.gff`, `mapper/`, `classifier/`,
 
 ```bash
 sga-db validate
-sga-db download --config config/defaults.yaml
-sga-db download-marker-hmm --config config/defaults.yaml
+sga-db download
+sga-db download-marker-hmm
 sga-db prepare-hmm
 ```
 
