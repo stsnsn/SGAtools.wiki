@@ -282,5 +282,6 @@ use the `curl` or `wget` retry command printed by the error. For EPA-ng SIGKILL,
 inspect the `work/placement/epa-ng.log` path printed in the error. Use
 `--no-download` when all required assets are already cached.
 
-See [Reference Data](Reference-Data) for database details and
+See [Example Tests](Example-Tests) for reproducible runs with public FAA and FNA
+files, [Reference Data](Reference-Data) for database details, and
 [Commands](Commands) for the full option reference.

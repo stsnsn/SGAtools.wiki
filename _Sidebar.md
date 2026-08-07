@@ -1,4 +1,5 @@
 * [Home](Home)
 * [Installation](Installation)
+* [Example Tests](Example-Tests)
 * [Command Reference](Commands)
 * [Reference Data](Reference-Data)

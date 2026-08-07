@@ -52,3 +52,6 @@ export SGA_CACHE_DIR=/scratch/$USER/sga-tools-cache
 ```
 
 Use `--no-download` to require that all needed assets already exist.
+
+See [Example Tests](Example-Tests) for reproducible commands using the public
+FAA and FNA files in the GitHub repository.
