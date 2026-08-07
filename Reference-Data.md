@@ -1,6 +1,7 @@
 # Reference Data
 
-The classifier uses the full 562-genome SAR11_165 alignment and tree:
+The classifier uses the full 562-genome SAR11_165 reference alignment and tree,
+comprising 542 SAR11 genomes and 20 non-SAR11 outgroups:
 
 - `data/classifier/msa/sar11.concatenated_trimmed.faa`;
 - `data/classifier/sar11.concatenated_trimmed.faa.raxml.bestTree`;

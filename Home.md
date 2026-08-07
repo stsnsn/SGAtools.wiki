@@ -24,10 +24,10 @@ and conda-forge provide its native and general-purpose dependencies.
 Check the installation:
 
 ```bash
+sga-db --version
 sga-mapper --version
 sga-classify --version
 sga-run --version
-sga-db validate
 ```
 
 ## Quick start
@@ -103,9 +103,9 @@ shown in the error message. `--no-download` makes a missing asset an error.
 | `sga-run` | FNA, optional FAA | FNA files, optional matching FAA files |
 
 Directory mode shares HMM searches, marker-wise MAFFT, multi-query EPA-ng, and
-grouped fastANI. If FAA and FNA files are mixed, a warning is printed and only
-the format expected by the command is processed. The selected file count is
-also printed; a directory with no matching files is an error.
+grouped fastANI. A directory containing both FAA and FNA files is rejected;
+place each format in a separate directory. The selected file count is also
+printed, and a directory with no matching files is an error.
 
 ## sga-mapper
 
@@ -192,7 +192,8 @@ sga-classify fna_dir/ --proteins faa_dir/ -o results/classifier_batch --threads 
 | `--version` | | Print version and exit |
 
 Main outputs are `sga_classification.tsv`, `marker_summary.tsv`,
-`nearest_genomes.tsv`, `classifier_run_report.json`, and `alignment.faa`.
+`nearest_genomes.tsv`, and `classifier_run_report.json`. The query alignment is
+written to `work/alignment.faa`.
 Directory mode additionally writes aggregate `batch_alignment.faa`,
 `batch_classification.tsv`, and `batch_report.json`.
 

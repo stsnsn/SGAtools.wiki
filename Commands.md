@@ -56,9 +56,9 @@ summary containing every input protein. Proteins without a valid OG assignment
 retain only `protein_id`; `OG_ID` and the other annotation fields are empty.
 Assignment and rejection counts are recorded in `run_report.json`.
 
-When a directory mixes FAA and FNA files, a warning is printed and only the
-FAA files are processed. FNA-only commands apply the analogous rule. The
-number of selected input files is printed before processing begins.
+A directory containing both FAA and FNA files is rejected. Place each format
+in a separate directory. The number of selected input files is printed before
+processing begins.
 
 Directory mode combines collision-safe copies of all protein records and runs
 one `hmmsearch`. Original protein IDs are restored in public outputs. It writes
@@ -94,8 +94,9 @@ sga-classify faa_dir/ --onlyalign --output-dir results/alignment_batch --threads
 Main outputs are `OUTPUT/alignment.faa` and `OUTPUT/marker_summary.tsv`. The
 alignment is a single trimmed sequence with the same 44,148 columns as the
 classifier reference alignment. The summary has one row for every marker with
-`found` or `missing` status. Intermediate marker alignments and the untrimmed
-query are removed after these outputs are complete.
+`found` or `missing` status. Intermediate marker-profile, extracted-marker, and
+per-marker alignment directories are removed after these outputs are complete.
+The concatenated untrimmed and trimmed queries remain under `OUTPUT/work/`.
 
 Directory mode runs Prodigal concurrently when required, performs one marker
 HMM search on the combined proteins, and invokes MAFFT once per marker with
