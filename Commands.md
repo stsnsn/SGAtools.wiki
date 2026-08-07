@@ -1,6 +1,6 @@
 # Command Reference
 
-SGAtoolkit has three main functions and one convenience wrapper:
+SGAtools has three main functions and one convenience wrapper:
 
 | Command | Input | Main result |
 | --- | --- | --- |
@@ -234,7 +234,7 @@ Use `sga-db --help` and the subcommand help for all database-specific options.
 
 If a required OG HMM, marker HMM, or reference genome archive is absent, the
 command downloads it automatically from the configured Zenodo record and saves
-it under `~/.cache/sga-toolkit/` (or `$SGA_CACHE_DIR`). Existing assets are
+it under `~/.cache/sga-tools/` (or `$SGA_CACHE_DIR`). Existing assets are
 reused. `--no-download` disables this behavior and reports an error when an
 asset is missing.
 

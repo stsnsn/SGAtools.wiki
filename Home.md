@@ -1,6 +1,6 @@
-# SGAtoolkit user guide
+# SAR11 Genome Atlas Tools (SGAtools) user guide
 
-SGAtoolkit provides three workflows for the SAR11 Genome Atlas. This page is
+SGAtools provides three workflows for the SAR11 Genome Atlas. This page is
 the self-contained starting point for installation, inputs, options, outputs,
 and classification rules.
 
@@ -9,10 +9,17 @@ and classification rules.
 For the released package:
 
 ```bash
-conda create -n sga-toolkit -c conda-forge -c bioconda \
+conda create -n sga-tools \
+  -c stsnsn \
+  -c conda-forge \
+  -c bioconda \
+  --strict-channel-priority \
   sar11-genome-atlas-tools
-conda activate sga-toolkit
+conda activate sga-tools
 ```
+
+SGAtools itself is published on the `stsnsn` Anaconda.org channel. Bioconda
+and conda-forge provide its native and general-purpose dependencies.
 
 Check the installation:
 
@@ -23,8 +30,9 @@ sga-run --version
 sga-db validate
 ```
 
-Do not use `pip install -e .` for a released conda installation. That command
-is only for development checkouts.
+Do not use `pip install -e .` for a released Conda installation. That command
+is only for development checkouts. See [Installation](Installation) for PyPI
+and upgrade instructions.
 
 ## Quick start
 
@@ -68,7 +76,7 @@ Zenodo record](https://zenodo.org/records/21726922) and reuses it thereafter.
 The writable default cache is:
 
 ```text
-~/.cache/sga-toolkit/
+~/.cache/sga-tools/
 ```
 
 Set `SGA_CACHE_DIR` to use another location. The three runtime archives are:

@@ -24,7 +24,7 @@ sequences.
 Downloaded archives and extracted runtime assets are cached under:
 
 ```text
-~/.cache/sga-toolkit/
+~/.cache/sga-tools/
 ```
 
 Set `SGA_CACHE_DIR` to relocate the cache. Existing files are reused and
@@ -35,5 +35,5 @@ sga-db download
 sga-db download-marker-hmm
 ```
 
-The cache is ignored by Git. If no local archive is available, SGAtoolkit uses
+The cache is ignored by Git. If no local archive is available, SGAtools uses
 the configured Zenodo URL.
