@@ -5,7 +5,7 @@ SGAtools has three main functions and one convenience wrapper:
 | Command | Input | Main result |
 | --- | --- | --- |
 | `sga-mapper` | FAA or FAA directory | per-sample and aggregate mapper TSVs |
-| `sga-classify --onlyalign` | FNA/FAA or homogeneous directory | per-sample and batch alignments |
+| `sga-classify --onlyalign` | FNA/FAA file, or a directory containing one format | per-sample and batch alignments |
 | `sga-classify` | FNA or FNA directory, optionally matching FAA | placement, taxonomy, ANI, species assignment |
 | `sga-run` | FNA or FNA directory, optionally matching FAA | Prodigal + mapper + classifier |
 

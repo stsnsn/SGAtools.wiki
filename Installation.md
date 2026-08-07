@@ -36,42 +36,10 @@ PyPI does not install Prodigal, HMMER, EPA-ng, fastANI, MAFFT, or FastTree.
 Those native executables must be installed separately and available on
 `PATH`.
 
-## Upgrading from 0.1.1
-
-Version 0.1.2 changes the Python import name:
-
-```python
-import sga_tools
-```
-
-The previous `import sga_toolkit` name is not provided by 0.1.2. CLI command
-names are unchanged.
-
-The default cache moves from `~/.cache/sga-toolkit/` to
-`~/.cache/sga-tools/`. Existing downloads can be reused by renaming the old
-directory before running 0.1.2:
-
-```bash
-mv ~/.cache/sga-toolkit ~/.cache/sga-tools
-```
-
-Skip the move if the destination already exists. `SGA_CACHE_DIR` overrides
-the default location.
-
-## Local checkout (development only)
-
-```bash
-git clone https://github.com/stsnsn/SGAtools.git
-cd SGAtools
-python -m pip install -e .
-```
-
-End users should install a released package instead of using editable mode.
-
 ## Runtime database cache
 
 Missing assets are downloaded from the
-[GAtools Zenodo record](https://zenodo.org/records/21726922) and stored under:
+[SGAtools Zenodo record](https://zenodo.org/records/21726922) and stored under:
 
 ```text
 ~/.cache/sga-tools/

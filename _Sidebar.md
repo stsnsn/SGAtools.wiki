@@ -1,5 +1,4 @@
 * [Home](Home)
 * [Installation](Installation)
 * [Command Reference](Commands)
-* [Pipeline](Pipeline)
 * [Reference Data](Reference-Data)

@@ -11,7 +11,7 @@ The classifier uses the full 562-genome SAR11_165 alignment and tree:
 - `data/classifier/reference_genomes.tsv`;
 - `data/classifier/placement_neighbors.tsv`.
 
-Runtime archives are published in the [GAtools datasets Zenodo record](https://zenodo.org/records/21726922):
+Runtime archives are published in the [SGAtools datasets Zenodo record](https://zenodo.org/records/21726922):
 
 - `SAR11_Orthogroups_4577.hmm.tar.gz` for mapper OG HMMs;
 - `SAR11_165_marker_hmms.tar.gz` for the 165 marker HMM set;
@@ -35,5 +35,4 @@ sga-db download
 sga-db download-marker-hmm
 ```
 
-The cache is ignored by Git. If no local archive is available, SGAtools uses
-the configured Zenodo URL.
+If no local archive is available, SGAtools uses the configured Zenodo URL.

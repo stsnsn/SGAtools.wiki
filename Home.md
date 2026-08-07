@@ -30,10 +30,6 @@ sga-run --version
 sga-db validate
 ```
 
-Do not use `pip install -e .` for a released Conda installation. That command
-is only for development checkouts. See [Installation](Installation) for PyPI
-and upgrade instructions.
-
 ## Quick start
 
 The shortest useful examples are below. Required database files are downloaded
@@ -102,7 +98,7 @@ shown in the error message. `--no-download` makes a missing asset an error.
 | Command | Single input | Directory input |
 | --- | --- | --- |
 | `sga-mapper` | FAA | FAA files |
-| `sga-classify --onlyalign` | FNA or FAA | homogeneous FNA or FAA files |
+| `sga-classify --onlyalign` | FNA or FAA | FNA files only, or FAA files only |
 | `sga-classify` | FNA, optional FAA | FNA files, optional matching FAA files |
 | `sga-run` | FNA, optional FAA | FNA files, optional matching FAA files |
 
@@ -153,7 +149,7 @@ sga-classify fna_dir/ --onlyalign -o results/alignment_batch --threads 8
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `input` | required | FNA/FAA file or homogeneous directory |
+| `input` | required | FNA/FAA file, or a directory containing one format |
 | `--onlyalign` | required | Stop after alignment |
 | `-o, --output-dir, --output` | required | Output directory |
 | `--gff` | `OUTPUT/work/genes.gff` | Prodigal GFF, or batch GFF directory |
@@ -285,6 +281,5 @@ use the `curl` or `wget` retry command printed by the error. For EPA-ng SIGKILL,
 inspect the `work/placement/epa-ng.log` path printed in the error. Use
 `--no-download` when all required assets are already cached.
 
-More detailed design information is in [Pipeline](Pipeline) and [Reference
-Data](Reference-Data). The full option reference is duplicated in
-[Commands](Commands).
+See [Reference Data](Reference-Data) for database details and
+[Commands](Commands) for the full option reference.
