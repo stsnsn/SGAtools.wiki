@@ -7,12 +7,14 @@ for later commands.
 
 ## Get the example data
 
-Clone the repository without its full history:
+Download and extract the public FAA and FNA examples:
 
 ```bash
-git clone --depth 1 https://github.com/stsnsn/SGAtools.git SGAtools-examples
-cd SGAtools-examples
+wget https://raw.githubusercontent.com/stsnsn/SGAtools/main/examples/SGAtools_examples.tar.gz
+tar -xzf SGAtools_examples.tar.gz
 ```
+
+This downloads only the example archive, not the complete source repository.
 
 The example inputs are paired by sample name:
 
