@@ -152,18 +152,21 @@ sga-classify fna_dir/ --onlyalign -o results/alignment_batch --threads 8
 | `input` | required | FNA/FAA file, or a directory containing one format |
 | `--onlyalign` | required | Stop after alignment |
 | `-o, --output-dir, --output` | required | Output directory |
-| `--gff` | `OUTPUT/work/genes.gff` | Prodigal GFF, or batch GFF directory |
+| `--gff` | `OUTPUT/work/gff/query.gff` | Prodigal GFF, or batch GFF directory |
 | `--prodigal-mode` | `single` | `single` or `meta` Prodigal mode |
 | `--config` | package defaults | Configuration YAML |
 | `--marker-hmm-archive` | configured archive | Marker HMM archive |
 | `--marker-domtblout` | generated | Reuse marker HMMER results |
 | `--work-dir` | `OUTPUT/work` | Intermediate marker files |
+| `--per-sample-details` | off | Retain per-sample files in directory mode |
+| `--cleanup-work` | off | Remove generated work only after success |
 | `--threads` | `1` | External-tool thread budget |
 | `--no-download` | off | Do not fetch marker HMMs |
 | `--version` | | Print version and exit |
 
 Outputs are `alignment.faa` and `marker_summary.tsv`; directory mode also
-writes `batch_alignment.faa` and `batch_report.json`.
+writes `batch_alignment.faa`, `batch_marker_summary.tsv`, and
+`batch_report.json`.
 
 ## sga-classify
 
@@ -180,22 +183,25 @@ sga-classify fna_dir/ --proteins faa_dir/ -o results/classifier_batch --threads 
 | `input` | required | FNA file or FNA directory |
 | `--proteins` | Prodigal output | Existing FAA, or matching FAA directory |
 | `-o, --output-dir, --output` | required | Output directory |
-| `--gff` | `OUTPUT/work/genes.gff` | Prodigal GFF, or batch GFF directory |
+| `--gff` | `OUTPUT/work/gff/query.gff` | Prodigal GFF, or batch GFF directory |
 | `--prodigal-mode` | `single` | `single` or `meta` Prodigal mode |
 | `--config` | package defaults | Configuration YAML |
 | `--marker-hmm-archive` | configured archive | Marker HMM archive |
 | `--marker-domtblout` | generated | Reuse marker HMMER results |
 | `--placement-engine` | `epa-ng` | EPA-ng only; retained for explicitness |
 | `--work-dir` | `OUTPUT/work` | Alignment, placement, ANI, and logs |
+| `--per-sample-details` | off | Retain per-sample result directories |
+| `--cleanup-work` | off | Remove generated work only after success |
 | `--threads` | `1` | External-tool thread budget |
 | `--no-download` | off | Do not fetch marker/reference assets |
 | `--version` | | Print version and exit |
 
 Main outputs are `sga_classification.tsv`, `marker_summary.tsv`,
 `nearest_genomes.tsv`, and `classifier_run_report.json`. The query alignment is
-written to `work/alignment.faa`.
-Directory mode additionally writes aggregate `batch_alignment.faa`,
-`batch_classification.tsv`, and `batch_report.json`.
+written under `work/alignment/`.
+Directory mode writes aggregate `batch_classification.tsv`,
+`batch_nearest_genomes.tsv`, `batch_marker_summary.tsv`, and
+`batch_report.json`. Per-sample directories are opt-in.
 
 ## sga-run
 
@@ -217,12 +223,14 @@ sga-run fna_dir/ --proteins faa_dir/ -o results/batch_run --threads 8
 | `--prodigal-mode` | `single` | `single` or `meta` Prodigal mode |
 | `--placement-engine` | `epa-ng` | EPA-ng only |
 | `--threads` | `1` | External-tool thread budget |
+| `--per-sample-details` | off | Retain per-sample classifier files in batch mode |
+| `--cleanup-work` | off | Remove generated work after a successful run |
 | `--no-download` | off | Do not fetch external DB assets |
 | `--version` | | Print version and exit |
 
-Single output includes `proteins.faa`, `genes.gff`, `mapper/`, `classifier/`,
-`report.json`, and `run.log`. Batch output additionally contains `proteins/`,
-`gff/`, per-sample directories, and aggregate mapper/classifier reports.
+Generated proteins and GFF files are stored under `work/`. Output also includes
+`mapper/`, `classifier/`, `report.json`, and `run.log`. Batch classifier output
+is aggregate by default; per-sample files require `--per-sample-details`.
 
 ## sga-db
 

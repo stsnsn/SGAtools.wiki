@@ -2,12 +2,8 @@
 
 ## Conda installation (recommended)
 
-SGAtools is published as `sar11-genome-atlas-tools` on the `stsnsn`
-Anaconda.org channel. Bioconda and conda-forge supply its dependencies.
-
 ```bash
 conda create -n sga-tools \
-  -c stsnsn \
   -c conda-forge \
   -c bioconda \
   --strict-channel-priority \

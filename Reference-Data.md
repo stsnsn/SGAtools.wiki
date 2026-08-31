@@ -9,6 +9,8 @@ comprising 542 SAR11 genomes and 20 non-SAR11 outgroups:
 - `data/classifier/marker_order.tsv`;
 - `data/classifier/sar11.partitions.txt`;
 - `data/classifier/trusted_nodes.tsv`;
+- `data/classifier/reference_taxonomy.tsv`;
+- `data/classifier/reference_taxonomy_metadata.json`;
 - `data/classifier/reference_genomes.tsv`;
 - `data/classifier/placement_neighbors.tsv`.
 
@@ -21,6 +23,11 @@ Runtime archives are published in the [SGAtools datasets Zenodo record](https://
 The 20 non-SAR11 outgroups remain in the full tree and alignment so that
 placement can distinguish SAR11, Clade IV-related sequences, and non-SAR11
 sequences.
+
+`reference_taxonomy_metadata.json` records the Atlas table source, version,
+retrieval date, record count, and source CSV hash. `sga-db validate` and
+classifier startup verify that `reference_taxonomy.tsv` and
+`reference_genomes.tsv` contain matching genome IDs and shared taxonomy.
 
 Downloaded archives and extracted runtime assets are cached under:
 

@@ -81,12 +81,14 @@ sga-classify faa_dir/ --onlyalign --output-dir results/alignment_batch --threads
 | `input` | yes | | FNA/FAA, or a directory containing only FNA or only FAA files. |
 | `--onlyalign` | yes | | Stop after writing the alignment. |
 | `-o, --output-dir` | yes | | Output directory. |
-| `--gff` | no | `OUTPUT/work/genes.gff` | GFF path for one FNA, or GFF output directory in batch mode. |
+| `--gff` | no | `OUTPUT/work/gff/query.gff` | GFF path for one FNA, or GFF output directory in batch mode. |
 | `--prodigal-mode` | no | `single` | Prodigal mode: `single` or `meta`. |
 | `--config` | no | package defaults | Configuration YAML. |
 | `--marker-hmm-archive` | no | configured local/remote archive | SAR11_165 marker HMM archive. |
 | `--marker-domtblout` | no | generated | Reuse marker HMMER results. |
 | `--work-dir` | no | `OUTPUT/work` | Intermediate marker files. |
+| `--per-sample-details` | no | off | Retain per-sample files in directory mode. |
+| `--cleanup-work` | no | off | Remove generated work after success; preserve it after failure. |
 | `--threads` | no | `1` | Threads passed to HMMER and other tools. |
 | `--no-download` | no | off | Do not download marker HMMs. |
 | `--version` | no | | Print the package version. |
@@ -94,14 +96,14 @@ sga-classify faa_dir/ --onlyalign --output-dir results/alignment_batch --threads
 Main outputs are `OUTPUT/alignment.faa` and `OUTPUT/marker_summary.tsv`. The
 alignment is a single trimmed sequence with the same 44,148 columns as the
 classifier reference alignment. The summary has one row for every marker with
-`found` or `missing` status. Intermediate marker-profile, extracted-marker, and
-per-marker alignment directories are removed after these outputs are complete.
-The concatenated untrimmed and trimmed queries remain under `OUTPUT/work/`.
+`found` or `missing` status. Generated marker-search and alignment files remain
+under `OUTPUT/work/` unless `--cleanup-work` is specified.
 
 Directory mode runs Prodigal concurrently when required, performs one marker
 HMM search on the combined proteins, and invokes MAFFT once per marker with
 all queries for that marker. It writes `batch_alignment.faa`,
-`batch_report.json`, and per-sample alignment/marker-summary directories.
+`batch_marker_summary.tsv`, and `batch_report.json`. Per-sample files are
+written only with `--per-sample-details`.
 
 ## sga-classify
 
@@ -122,13 +124,15 @@ sga-classify fna_dir/ --proteins faa_dir/ \
 | `input` | yes | | Nucleotide genome FASTA or directory containing FNA files. |
 | `--proteins` | no | Prodigal output | Existing FAA, or a matching FAA directory for batch input. |
 | `-o, --output-dir` | yes | | Output directory. |
-| `--gff` | no | `OUTPUT/work/genes.gff` | Prodigal GFF path, or GFF output directory in batch mode. |
+| `--gff` | no | `OUTPUT/work/gff/query.gff` | Prodigal GFF path, or GFF output directory in batch mode. |
 | `--prodigal-mode` | no | `single` | Prodigal mode: `single` or `meta`. |
 | `--config` | no | package defaults | Configuration YAML. |
 | `--marker-hmm-archive` | no | configured local/remote archive | SAR11_165 marker HMM archive. |
 | `--marker-domtblout` | no | generated | Reuse marker HMMER results. |
 | `--placement-engine` | no | `epa-ng` | EPA-ng placement; retained for explicitness. |
 | `--work-dir` | no | `OUTPUT/work` | Alignment, placement, ANI, and logs. |
+| `--per-sample-details` | no | off | Write per-sample result directories in batch mode. |
+| `--cleanup-work` | no | off | Remove generated work after success; preserve it after failure. |
 | `--threads` | no | `1` | Threads for external tools. |
 | `--no-download` | no | off | Do not download marker HMMs or reference genomes. |
 | `--version` | no | | Print the package version. |
@@ -141,12 +145,11 @@ results/classifier/
 ├── marker_summary.tsv
 ├── nearest_genomes.tsv
 ├── classifier_run_report.json
-├── prodigal.log                 # only when Prodigal was run
 └── work/
-    ├── alignment.faa
-    ├── query.untrimmed.faa
-    ├── query.trimmed.faa
-    ├── aligned_markers/       # removed after marker_summary.tsv is written
+    ├── proteins/
+    ├── gff/
+    ├── alignment/
+    ├── markers/
     ├── placement/
     └── fastani/
 ```
@@ -155,9 +158,13 @@ The classification table reports `family`, `genus`, `subclade`, and
 `species`. Every rank has its own `assignment_source` and `confidence`.
 Species is assigned only when the nearest reference passes the configured
 ANI threshold, which is 95% by default.
+`ani_status` distinguishes a species-threshold pass, a below-threshold result,
+missing results, genus conflict, missing reference species, and cases where
+ANI was not calculated.
 
 `classification_status` is `SAR11` only for a trusted node in a configured
-SAR11 family, `SAR11-related (Clade IV)` for configured Clade IV edges,
+SAR11 family, `SAR11-related (Clade IV)` for an assigned Clade IV subclade or
+configured legacy Clade IV edge,
 `not_SAR11` for an edge containing only outgroup descendants, and `unresolved`
 for insufficient markers or a SAR11/outgroup boundary edge. Placement and ANI
 are skipped below 50% marker recovery; ANI is also skipped for `not_SAR11` and
@@ -166,12 +173,29 @@ boundary-edge `unresolved` results.
 Directory mode places every marker-sufficient query in one multi-query
 EPA-ng invocation. Queries with identical ANI reference sets share one
 fastANI invocation; independent reference groups run concurrently within the
-requested thread budget. Aggregate outputs are `batch_alignment.faa`,
-`batch_classification.tsv`, and `batch_report.json`.
+requested thread budget. Aggregate outputs are `batch_classification.tsv`,
+`batch_nearest_genomes.tsv`, `batch_marker_summary.tsv`, and
+`batch_report.json`. Aggregate detail tables start with a `query` column;
+per-sample result directories are opt-in with `--per-sample-details`.
+
+Exact trusted-edge assignments remain primary. If subclade is assigned but
+genus is not, the closest trusted ancestor genus may be used when its known
+reference genera are unique and satisfy the configured metadata coverage.
+These assignments are marked `trusted ancestor edge` and `provisional`.
+
+The result TSV excludes repeated tool/database versions. JSON reports contain
+the schema version, tool/database and external-tool versions, and SHA-256
+hashes for the config, tree, taxonomy, trusted nodes, marker order, and EPA
+model.
+
+`--cleanup-work` runs only after successful completion. Failed runs retain all
+work, and a work directory that was already non-empty before startup is left
+untouched to avoid deleting unrelated files. Command logs are consolidated to
+`run.log` before generated work is removed.
 
 Classification is conservative: marker recovery below 0.50 produces
 `unresolved` and skips placement/ANI; a clear outgroup is `not_SAR11`; a
-SAR11/outgroup boundary is `unresolved`; and configured Clade IV edges are
+SAR11/outgroup boundary is `unresolved`; and assigned Clade IV subclades are
 `SAR11-related (Clade IV)`. For `not_SAR11`, `family`, `genus`, `subclade`,
 and `species` are empty.
 
@@ -196,6 +220,8 @@ sga-run fna_dir/ --output-dir results/batch --threads 8
 | `--prodigal-mode` | no | `single` | Prodigal mode. |
 | `--placement-engine` | no | `epa-ng` | EPA-ng placement; the only supported backend. |
 | `--threads` | no | `1` | Threads for external tools. |
+| `--per-sample-details` | no | off | Retain per-sample classifier files in batch mode. |
+| `--cleanup-work` | no | off | Remove generated work after a successful run. |
 | `--no-download` | no | off | Do not download external DB assets. |
 | `--version` | no | | Print the package version. |
 
@@ -203,8 +229,9 @@ Output layout:
 
 ```text
 results/sample/
-├── proteins.faa
-├── genes.gff
+├── work/
+│   ├── proteins/
+│   └── gff/
 ├── mapper/sga_mapper.tsv
 ├── classifier/sga_classification.tsv
 ├── classifier/nearest_genomes.tsv
@@ -212,9 +239,9 @@ results/sample/
 └── run.log                    # assembled after successful completion
 ```
 
-Batch mode stores predicted files under `proteins/` and `gff/`, per-sample
-mapper results under `mapper/SAMPLE/`, per-sample classifier results under
-`classifier/SAMPLE/`, and retains aggregate TSV/report files at each stage.
+Batch mode stores generated proteins and GFF files under `work/`. Per-sample
+classifier results are written only with `--per-sample-details`; aggregate
+TSV/report files remain the default.
 The top-level `report.json` records the component output directories and sample
 list, while `run.log` contains the completed integrated workflow log.
 
