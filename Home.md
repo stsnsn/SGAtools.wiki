@@ -10,7 +10,6 @@ For the released package:
 
 ```bash
 conda create -n sga-tools \
-  -c stsnsn \
   -c conda-forge \
   -c bioconda \
   --strict-channel-priority \
